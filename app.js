@@ -1,0 +1,10 @@
+const words=[["astonished","very surprised","I am astonished to see this."],["essential","very necessary","Water is essential."],["consistent","regular and steady","Consistent practice builds fluency."],["remarkable","special and worth noticing","It was a remarkable day."],["confident","sure of yourself","Pause, breathe, sound confident."],["efficient","fast with no waste","This is an efficient method."],["opportunity","a good chance","Every call is an opportunity."],["unforgettable","cannot forget","The day in Dubai was unforgettable for me."]];
+const fixes=[["I am astonished in seeing this.","I am astonished to see this.","astonished pairs with to/by, not in."],["Calls with people","Calls to people","call to a person."],["Did you went?","Did you go?","After did, use base verb."],["Doing good","Doing well","well for health/how."],["The Dubai","Dubai","No the before most city names."],["I did not done anything","I did not do anything","After did not, use do."]];
+const phrases=["Let me explain.","Here is my point.","In my view...","For example...","The key point is...","Let me be clear.","To sum up..."];
+const prompts=["Tell me about your day in 3 short sentences.","Introduce your product in 30 seconds.","What is your plan for tomorrow?","Describe your favourite place.","What did you learn today?"];
+let wi=0,fi=0,pi=0;
+function render(){let w=words[wi];word.innerHTML=`<b>${w[0]}</b> — ${w[1]}<br><i>${w[2]}</i>`;let f=fixes[fi];fix.innerHTML=`❌ ${f[0]}<br>✅ <b>${f[1]}</b><br>Why: ${f[2]}`;prompt.textContent=prompts[pi];phrasesEl=document.getElementById('phrases');phrasesEl.innerHTML=phrases.map(p=>`<li>${p}</li>`).join('')}
+function nextWord(){wi=(wi+1)%words.length;render()}function nextFix(){fi=(fi+1)%fixes.length;render()}function nextPrompt(){pi=(pi+1)%prompts.length;render()}
+function speak(){speechSynthesis.speak(new SpeechSynthesisUtterance(prompts[pi]))}
+function save(){localStorage.setItem('journal',journal.value);saved.textContent='Saved in this browser.'}
+journal.value=localStorage.getItem('journal')||'';render();

@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fluent English Practice</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Fluent English Practice</h1><p>Speak slowly. Pause. One idea at a time.</p></header>
+<main>
+<section><h2>Word of the moment</h2><div id="word" class="card"></div><button onclick="nextWord()">Next word</button></section>
+<section><h2>Sentence correction</h2><div id="fix" class="card"></div><button onclick="nextFix()">Next example</button></section>
+<section><h2>Pro phrases</h2><ul id="phrases"></ul></section>
+<section><h2>Stammer-friendly practice</h2><ol><li>Breathe first.</li><li>Easy start: soft first sound.</li><li>Pause between chunks.</li><li>Light contact, do not push.</li><li>If stuck, stop, pause, restart gently.</li></ol>
+<div class="card" id="prompt"></div><button onclick="nextPrompt()">New speaking prompt</button><button onclick="speak()">Listen</button></section>
+<section><h2>Daily journal</h2><textarea id="journal" rows="5" placeholder="Today I did... Today I felt... Tomorrow I will..."></textarea><button onclick="save()">Save locally</button><p id="saved"></p></section>
+</main><script src="app.js"></script></body></html>
